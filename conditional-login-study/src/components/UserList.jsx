@@ -1,11 +1,17 @@
 import { useState } from "react";
 
 const UserList = () => {
-  const [users, setUsers] = useState(["sinjwu", "weolmoon"]);
+  const [users, setUsers] = useState([
+    {
+      id: 1,
+      name: "sinjwu",
+    },
+  ]);
   const [name, setName] = useState("");
   const addUser = () => {
     if (name.trim()) {
-      setUsers([...users, name]);
+      setUsers([...users, { id: currentId, name }]);
+      setCurrentId(currentId + 1);
       setName("");
     }
   };
